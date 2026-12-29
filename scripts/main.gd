@@ -607,6 +607,8 @@ func _giocatori_stanza() -> Array:
 func _avvia_partita() -> void:
 	var gg := []
 	if modo == "ia":
+		if not scelte.has("posti") or scelte.posti.size() != _posti_predefiniti().size():
+			scelte.posti = _posti_predefiniti()
 		var nu := 0
 		for x in scelte.posti:
 			if x.tipo == "nessuno":
