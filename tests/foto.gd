@@ -110,6 +110,40 @@ func _giro(a: Array) -> void:
 			main._replay = 12
 			main._finestra_replay()
 			await scatta("replay")
+		"posti":
+			main.scelte.posti = main._posti_predefiniti()
+			main.scelte.posti[0].tipo = "ia"
+			main.scelte.posti[0].liv = 3
+			main.scelte.posti[4].tipo = "umano"
+			main.scelte.posti[5].tipo = "ia"
+			main._prepara_posti()
+			await scatta("posti")
+			# due umani: il sipario
+			main.scelte.posti[0].tipo = "umano"
+			main.modo = "ia"
+			main._avvia_partita()
+			var lim := 200
+			while lim > 0 and main.m.S.g[main.m.S.pend.i].ia:
+				lim -= 1
+				main.m.rispondi(main.m.S.pend.i, IA.scegli(main.m, main.m.S.pend.i))
+			main._cambiato()
+			await scatta("sipario")
+			main._confermato = main.m.S.g[main.m.S.pend.i].uid
+			main.finestra = ""
+			main._aggiorna()
+			await scatta("sipario_dopo")
+			# solo IA
+			for x in main.scelte.posti:
+				if x.tipo == "umano":
+					x.tipo = "ia"
+			main._prepara_posti()
+			await scatta("posti_soloia")
+			main._avvia_partita()
+			for k in 60:
+				var d: Dictionary = main.m.S.pend
+				main.m.rispondi(d.i, IA.scegli(main.m, d.i))
+			main._cambiato()
+			await scatta("soloia")
 		"regole":
 			main._menu()
 			for k in [0, 2, 6, 9, 12, 15]:

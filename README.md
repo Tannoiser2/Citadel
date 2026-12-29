@@ -9,7 +9,7 @@ Versione digitale in italiano di **Citadels** di Bruno Faidutti (edizione 2016),
 - Il gioco completo da 2 a 8 giocatori, con le regole di 2 e 3 giocatori (due personaggi a testa) e quelle di 7 e 8.
 - Tutti i **27 personaggi** (tre per ognuno dei 9 ranghi) e tutti i **30 quartieri speciali**, con nomi e testi tradotti sulla grafica originale delle carte.
 - Personaggi classici, a caso o scelti uno per uno; quartieri speciali del gioco base o 14 a caso fra i 30.
-- Contro la **IA** (tre livelli), **online** con un codice di 4 lettere, oppure **sulla TV**: lo schermo fa da tavolo e ognuno gioca dal telefono con il QR code (mano e personaggi restano segreti sul telefono).
+- **Menu dei posti** su questo dispositivo: per ogni posto nome, Umano, IA (facile, normale, esperta) o Nessuno. Si può giocare in più umani passandosi il dispositivo (le carte restano coperte fra un turno e l'altro) o lasciare giocare solo le IA. Poi **online** con un codice di 4 lettere, oppure **sulla TV**: lo schermo fa da tavolo e ognuno gioca dal telefono con il QR code (mano e personaggi restano segreti sul telefono).
 - **Tutorial** con il primo round guidato, **regolamento illustrato** completo (16 pagine con tutte le carte), pulsante **Consiglio** che mostra la mossa di un esperto e spiega il perché.
 - Conteggio finale voce per voce con le città, **replay continuo** della partita, **LOG** completo scaricabile (tutte le decisioni) per allenare la IA.
 - La partita si salva da sola nel browser e su Firebase: con il codice di 6 lettere (nel Menu) si riprende da un altro dispositivo.

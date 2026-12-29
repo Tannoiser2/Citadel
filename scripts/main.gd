@@ -166,7 +166,7 @@ func _menu() -> void:
 	if salvata != "":
 		B.append(["Riprendi la partita", "Continua da dove eri rimasto", func(): _riprendi(salvata)])
 	B.append(["Tutorial guidato", "Impara giocando, un turno alla volta", _avvia_tutorial])
-	B.append(["Gioca contro la IA", "Tu e da 1 a 7 avversari artificiali", func(): _prepara("ia")])
+	B.append(["Gioca su questo dispositivo", "Scegli i posti: umani, IA di varia forza, anche solo IA", func(): _prepara("ia")])
 	B.append(["Tavolo sulla TV", "Lo schermo è il tavolo, si gioca dai telefoni col QR code", func(): _prepara("tv")])
 	B.append(["Partita online", "Apri una stanza e invita gli amici", func(): _prepara("online")])
 	B.append(["Entra in una stanza", "Con il codice di 4 lettere", _chiedi_stanza])
@@ -192,6 +192,9 @@ func _menu() -> void:
 	primo.grab_focus()
 
 func _prepara(q: String) -> void:
+	if q == "ia":
+		_prepara_posti()
+		return
 	modo = q
 	schermata = "prepara"
 	var c := _pagina()
@@ -297,6 +300,143 @@ func _prepara(q: String) -> void:
 	UI.metti(c, g, Rect2(W - mx - 380, by, 380, 76))
 	g.grab_focus()
 
+## I posti al tavolo su questo dispositivo: nome e tipo (Umano, IA con la sua forza, Nessuno)
+const TIPI_POSTO := [["Umano", "umano", 0], ["IA facile", "ia", 1], ["IA normale", "ia", 2], ["IA esperta", "ia", 3], ["Nessuno", "nessuno", 0]]
+
+func _posti_predefiniti() -> Array:
+	var L := []
+	var nomi := NOMI_IA.duplicate()
+	for k in 8:
+		if k == 0:
+			L.append({"nome": scelte.nome, "tipo": "umano", "liv": 2, "volto": scelte.volto})
+		else:
+			L.append({"nome": nomi[k - 1], "tipo": "ia" if k <= scelte.ia else "nessuno", "liv": scelte.liv, "volto": (scelte.volto + k) % 8})
+	return L
+
+func _prepara_posti() -> void:
+	modo = "ia"
+	schermata = "prepara"
+	if not scelte.has("posti") or scelte.posti.size() != 8:
+		scelte.posti = _posti_predefiniti()
+	var P: Array = scelte.posti
+	var c := _pagina()
+	var W := _dim().x
+	var H := _dim().y
+	var mx := W * .04
+	UI.metti(c, UI.nastro("Gioca su questo dispositivo", Rect2(mx, 20, 820, 72), 38), Rect2(mx, 20, 820, 72))
+	var pw := W - mx * 2
+	var p := UI.pannello(UI.foglio(16, 0))
+	var y0 := 108.0
+	var hp := H - y0 - 124
+	UI.metti(c, p, Rect2(mx, y0, pw, hp))
+	# a sinistra i posti, a destra personaggi e quartieri
+	var lw := minf(pw * .66, 1240.0)
+	UI.metti(p, UI.titolo("I posti al tavolo", 30, UI.ROSSO), Rect2(28, 12, lw - 56, 44))
+	var attivi := P.filter(func(x): return x.tipo != "nessuno").size()
+	var umani := P.filter(func(x): return x.tipo == "umano").size()
+	var nota := "%d giocatori" % attivi
+	if attivi < 2:
+		nota = "Servono almeno 2 giocatori"
+	elif umani == 0:
+		nota += ": partita di sole IA, tu guardi"
+	elif umani > 1:
+		nota += ": %d umani si passano il dispositivo" % umani
+	UI.metti(p, UI.adatta(nota, lw * .55, 22, UI.ROSSO if attivi < 2 else UI.GRIGIO, UI.font_corsivo), Rect2(lw * .42, 18, lw * .55, 36))
+	var rh := minf(96.0, (hp - 76) / 8.0)
+	var bh := rh - 14
+	var nw := clampf(lw * .24, 180, 300)
+	var tx := 28 + bh + 12 + nw + 14
+	var tw := (lw - tx - 20) / 5.0 - 8
+	for k in 8:
+		var x: Dictionary = P[k]
+		var y := 64 + k * rh
+		var vuoto: bool = x.tipo == "nessuno"
+		# stemma: toccandolo cambia
+		var sb := Button.new()
+		for st in ["normal", "hover", "pressed", "focus"]:
+			sb.add_theme_stylebox_override(st, UI.riquadro(Color(0, 0, 0, 0), Color(0, 0, 0, 0), 0, 8, 0))
+		sb.tooltip_text = "Cambia stemma"
+		sb.pressed.connect(func():
+			var usati := P.map(func(z): return int(z.volto))
+			var nv := (int(x.volto) + 1) % 8
+			while usati.has(nv) and nv != int(x.volto):
+				nv = (nv + 1) % 8
+			x.volto = nv
+			_prepara_posti())
+		UI.metti(p, sb, Rect2(28, y, bh, bh))
+		var si := UI.quadro(UI.stemma(int(x.volto)), Vector2(bh, bh))
+		si.modulate.a = .35 if vuoto else 1.0
+		sb.add_child(si)
+		var e := _campo("Nome", x.nome, 14, int(clampf(bh * .42, 18, 28)))
+		e.editable = not vuoto
+		e.text_changed.connect(func(t): x.nome = t)
+		UI.metti(p, e, Rect2(28 + bh + 12, y, nw, bh))
+		for j in 5:
+			var T: Array = TIPI_POSTO[j]
+			var acceso: bool = x.tipo == T[1] and (T[1] != "ia" or int(x.liv) == T[2])
+			var b := UI.bottone_carta(T[0], func():
+				x.tipo = T[1]
+				if T[1] == "ia":
+					x.liv = T[2]
+				_prepara_posti(), tw, int(clampf(bh * .34, 15, 22)), acceso)
+			UI.metti(p, b, Rect2(tx + j * (tw + 8), y, tw, bh))
+	# a destra
+	var rx := lw + 10
+	var rw := pw - rx - 24
+	var yy := 12.0
+	UI.metti(p, UI.titolo("Personaggi", 28, UI.ROSSO), Rect2(rx, yy, rw, 40))
+	yy += 46
+	var D := [["Classici", "base"], ["A caso", "caso"], ["Li scelgo io", "scelti"]]
+	var bw := (rw - 16) / 3
+	for k in 3:
+		UI.metti(p, UI.bottone_carta(D[k][0], func():
+			scelte.pers_modo = D[k][1]
+			if D[k][1] == "scelti":
+				_apri("personaggi")
+			else:
+				_prepara_posti(), bw, 20, scelte.pers_modo == D[k][1]), Rect2(rx + k * (bw + 8), yy, bw, 54))
+	yy += 62
+	var r9 := UI.bottone_carta("Rango 9: %s" % ("sì" if scelte.rango9 else "no"), func():
+		scelte.rango9 = not scelte.rango9
+		_prepara_posti(), rw, 20, scelte.rango9)
+	r9.tooltip_text = "Il rango 9 è obbligatorio con 3 e 8 giocatori, facoltativo da 4 a 7"
+	UI.metti(p, r9, Rect2(rx, yy, rw, 50))
+	yy += 64
+	UI.metti(p, UI.titolo("Quartieri speciali", 28, UI.ROSSO), Rect2(rx, yy, rw, 40))
+	yy += 46
+	var D2 := [["Gioco base", "base"], ["14 a caso fra i 30", "caso"]]
+	var bw2 := (rw - 8) / 2
+	for k in 2:
+		UI.metti(p, UI.bottone_carta(D2[k][0], func():
+			scelte.speciali = D2[k][1]
+			_prepara_posti(), bw2, 20, scelte.speciali == D2[k][1]), Rect2(rx + k * (bw2 + 8), yy, bw2, 54))
+	yy += 72
+	var ids: Array = _set_personaggi(maxi(2, attivi)) if scelte.pers_modo != "caso" else []
+	var cols := 5
+	var gw := minf((rw - (cols - 1) * 8) / cols, (hp - yy - 20) / 2 * .84)
+	for k in 10:
+		var r := Rect2(rx + (k % cols) * (gw + 8), yy + (k / cols) * (gw / .84 + 8), gw, gw / .84)
+		if k < ids.size():
+			var pi: int = Motore.PI[ids[k]]
+			var cc := Carta.crea(UI.gettone(pi), r)
+			cc.raggio = .12
+			cc.lente.connect(func(): _lente("p", pi))
+			p.add_child(cc)
+		elif ids.is_empty() and k < 9:
+			var dq := UI.quadro(UI.dorso_p(), r.size)
+			dq.position = r.position
+			p.add_child(dq)
+	var by := H - 100
+	UI.metti(c, UI.bottone_carta("Indietro", func():
+		_salva_scelte()
+		_menu(), 220, 28), Rect2(mx, by, 220, 76))
+	UI.metti(c, UI.bottone_carta("Posti come all'inizio", func():
+		scelte.posti = _posti_predefiniti()
+		_prepara_posti(), 340, 24), Rect2(mx + 240, by, 340, 76))
+	var g := UI.bottone("Si comincia", func(): _comincia(), 380, 34)
+	g.disabled = attivi < 2
+	UI.metti(c, g, Rect2(W - mx - 380, by, 380, 76))
+
 func _campo(ph: String, t: String, n: int, px: int) -> LineEdit:
 	var e := LineEdit.new()
 	e.text = t
@@ -317,6 +457,11 @@ func _salva_scelte() -> void:
 func _comincia() -> void:
 	if str(scelte.nome).strip_edges() == "":
 		scelte.nome = "Forestiero"
+	if modo == "ia":
+		var primo_umano = scelte.posti.filter(func(x): return x.tipo == "umano")
+		if not primo_umano.is_empty():
+			scelte.nome = primo_umano[0].nome
+			scelte.volto = int(primo_umano[0].volto)
 	_salva_scelte()
 	posti = []
 	if modo == "ia":
@@ -418,16 +563,21 @@ func _stanza() -> void:
 			var s := UI.quadro(UI.stemma(int(L[k].get("volto", k))), Vector2(rh - 18, rh - 18))
 			s.position = Vector2(10, 5)
 			p.add_child(s)
-		UI.metti(p, UI.titolo(L[k].nome + ("  (IA)" if pieno and L[k].get("ia", false) else "") if pieno else "Posto libero", int(rh * .36), UI.INCHIOSTRO if pieno else Color(UI.CARTA, .45)), Rect2(rh + 4, 0, w - rh - 200, rh - 10))
+		UI.metti(p, UI.titolo(L[k].nome if pieno else "Posto libero", int(rh * .36), UI.INCHIOSTRO if pieno else Color(UI.CARTA, .45)), Rect2(rh + 4, 0, w - rh - 380, rh - 10))
 		if pieno and L[k].get("ia", false):
 			UI.metti(p, UI.bottone_carta("Togli", func():
 				posti.erase(L[k])
 				_stanza(), 120, 22), Rect2(w - 136, 8, 120, rh - 26))
+			# la forza di ogni giocatore IA, toccando cambia
+			var lv := int(L[k].get("liv", scelte.liv))
+			UI.metti(p, UI.bottone_carta("IA " + ["facile", "normale", "esperta"][clampi(lv, 1, 3) - 1], func():
+				L[k].liv = lv % 3 + 1
+				_stanza(), 200, 22, true), Rect2(w - 350, 8, 200, rh - 26))
 	var y := 130 + 8 * rh + 6
 	var ba := UI.bottone_carta("Aggiungi un giocatore IA", func():
 		if _giocatori_stanza().size() < 8:
 			var n := _volto_libero()
-			posti.append({"uid": "", "nome": NOMI_IA[n], "ia": true, "volto": n})
+			posti.append({"uid": "", "nome": NOMI_IA[n], "ia": true, "volto": n, "liv": scelte.liv})
 			_stanza(), 420, 26)
 	ba.disabled = L.size() >= 8
 	UI.metti(c, ba, Rect2(x, H - 104, 420, 76))
@@ -457,17 +607,22 @@ func _giocatori_stanza() -> Array:
 func _avvia_partita() -> void:
 	var gg := []
 	if modo == "ia":
-		gg.append({"uid": "io", "nome": scelte.nome, "col": scelte.volto, "volto": scelte.volto})
-		var V := range(8).filter(func(x): return x != scelte.volto)
-		V.shuffle()
-		var nomi := NOMI_IA.duplicate()
-		nomi.shuffle()
-		for k in scelte.ia:
-			gg.append({"nome": nomi[k], "ia": true, "liv": scelte.liv, "col": V[k], "volto": V[k]})
+		var nu := 0
+		for x in scelte.posti:
+			if x.tipo == "nessuno":
+				continue
+			var nome: String = str(x.nome).strip_edges()
+			if nome == "":
+				nome = "Giocatore %d" % (gg.size() + 1)
+			if x.tipo == "umano":
+				gg.append({"uid": "io" if nu == 0 else "io%d" % (nu + 1), "nome": nome, "col": int(x.volto), "volto": int(x.volto)})
+				nu += 1
+			else:
+				gg.append({"nome": nome, "ia": true, "liv": int(x.liv), "col": int(x.volto), "volto": int(x.volto)})
 	else:
 		for p in _giocatori_stanza():
 			var vo := int(p.get("volto", gg.size()))
-			gg.append({"uid": p.uid, "nome": p.nome, "ia": p.get("ia", false), "liv": scelte.liv, "col": vo, "volto": vo})
+			gg.append({"uid": p.uid, "nome": p.nome, "ia": p.get("ia", false), "liv": int(p.get("liv", scelte.liv)), "col": vo, "volto": vo})
 	guida = null
 	m = Motore.new()
 	m.nuova(gg, {"pers": _set_personaggi(gg.size()), "speciali": _speciali()})
@@ -488,6 +643,8 @@ func _nuovo_codice() -> void:
 		codice_partita += "ABCDEFGHJKLMNPQRSTUVWXYZ"[randi() % 24]
 
 func _entra_gioco() -> void:
+	_confermato = ""
+	_sipario_per = ""
 	schermata = "gioco"
 	finestra = ""
 	UI.svuota(strato)
@@ -512,8 +669,13 @@ func _cambiato() -> void:
 	_salva = .6
 	_aggiorna()
 
+var _confermato := ""
+var _sipario_per := ""
+
 func _aggiorna() -> void:
-	var chiave := "io" if modo in ["ia", "online", "tutorial"] else (rete.uid if modo == "ospite" else "-")
+	var chiave := "io" if modo in ["online", "tutorial"] else (rete.uid if modo == "ospite" else "-")
+	if modo == "ia":
+		chiave = _chiave_locale()
 	mia = v.mani.get(chiave, {})
 	io = int(mia.get("i", -1))
 	var nd: int = int(mia.pend.nd) if mia.get("pend") != null else -1
@@ -531,6 +693,55 @@ func _aggiorna() -> void:
 		t.timeout.connect(func():
 			if schermata == "gioco" and v.get("fine", false):
 				_apri("finale"))
+
+## Su questo dispositivo possono giocare più umani (si passano il dispositivo) o nessuno (solo IA)
+func _chiave_locale() -> String:
+	var locali := []
+	for u in v.mani:
+		if str(u).begins_with("io"):
+			locali.append(u)
+	if locali.is_empty():
+		return "-"
+	if locali.size() == 1:
+		return locali[0]
+	var chi: int = v.get("chi", -1)
+	var tocca := ""
+	if chi >= 0 and locali.has(v.g[chi].uid):
+		tocca = v.g[chi].uid
+	if v.fine:
+		return _confermato if _confermato != "" else locali[0]
+	if tocca == "":
+		# tocca a una IA: nessuna mano in vista, così nessuno sbircia
+		return "-"
+	if tocca != _confermato:
+		if _sipario_per != tocca:
+			_sipario_per = tocca
+			_sipario.call_deferred(v.g[chi].nome, tocca)
+		return "-"
+	return tocca
+
+func _sipario(nome: String, u: String) -> void:
+	if schermata != "gioco" or _confermato == u:
+		return
+	finestra = "sipario"
+	var c := _velo()
+	c.color = Color(0.08, 0.05, 0.03, .97)
+	var W := _dim().x
+	var H := _dim().y
+	var p := _foglio(c, Rect2(W / 2 - 480, H / 2 - 220, 960, 440))
+	var t := UI.titolo("Tocca a %s" % nome, 56, UI.ROSSO)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	UI.metti(p, t, Rect2(20, 40, 920, 90))
+	var l := UI.paragrafo("Passa il dispositivo a %s. Le sue carte e i suoi personaggi compariranno quando tocca il pulsante." % nome, 820, 28)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	UI.metti(p, l, Rect2(70, 150, 820, 120))
+	var b := UI.bottone("Sono %s: mostra le mie carte" % nome, func():
+		_confermato = u
+		finestra = ""
+		UI.svuota(strato)
+		_aggiorna(), 700, 30)
+	UI.metti(p, b, Rect2(130, 300, 700, 90))
+	b.grab_focus()
 
 func _mostra() -> void:
 	if schermata != "gioco":
@@ -893,7 +1104,7 @@ func _velo() -> Control:
 	c.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	strato.add_child(c)
 	c.gui_input.connect(func(e):
-		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and finestra not in ["finale", "replay"]:
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and finestra not in ["finale", "replay", "sipario"]:
 			_chiudi_finestra())
 	return c
 
@@ -911,6 +1122,9 @@ func _apri(q: String) -> void:
 			_replay_t = 1.2
 			_finestra_replay()
 		"personaggi": _scegli_personaggi()
+		"sipario":
+			_sipario_per = ""
+			_aggiorna()
 
 func _foglio(c: Control, r: Rect2) -> Panel:
 	var p := UI.pannello(UI.foglio(16, 0))
