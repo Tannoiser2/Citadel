@@ -1,0 +1,641 @@
+{
+ "tipi": [
+  "nobile",
+  "religioso",
+  "commerciale",
+  "militare",
+  "speciale"
+ ],
+ "quartieri": [
+  {
+   "id": "maniero",
+   "en": "Manor",
+   "nome": "Maniero",
+   "tipo": 0,
+   "costo": 3,
+   "copie": 5,
+   "testo": ""
+  },
+  {
+   "id": "castello",
+   "en": "Castle",
+   "nome": "Castello",
+   "tipo": 0,
+   "costo": 4,
+   "copie": 4,
+   "testo": ""
+  },
+  {
+   "id": "palazzo",
+   "en": "Palace",
+   "nome": "Palazzo",
+   "tipo": 0,
+   "costo": 5,
+   "copie": 3,
+   "testo": ""
+  },
+  {
+   "id": "tempio",
+   "en": "Temple",
+   "nome": "Tempio",
+   "tipo": 1,
+   "costo": 1,
+   "copie": 3,
+   "testo": ""
+  },
+  {
+   "id": "chiesa",
+   "en": "Church",
+   "nome": "Chiesa",
+   "tipo": 1,
+   "costo": 2,
+   "copie": 3,
+   "testo": ""
+  },
+  {
+   "id": "monastero",
+   "en": "Monastery",
+   "nome": "Monastero",
+   "tipo": 1,
+   "costo": 3,
+   "copie": 3,
+   "testo": ""
+  },
+  {
+   "id": "cattedrale",
+   "en": "Cathedral",
+   "nome": "Cattedrale",
+   "tipo": 1,
+   "costo": 5,
+   "copie": 2,
+   "testo": ""
+  },
+  {
+   "id": "taverna",
+   "en": "Tavern",
+   "nome": "Taverna",
+   "tipo": 2,
+   "costo": 1,
+   "copie": 5,
+   "testo": ""
+  },
+  {
+   "id": "mercato",
+   "en": "Market",
+   "nome": "Mercato",
+   "tipo": 2,
+   "costo": 2,
+   "copie": 4,
+   "testo": ""
+  },
+  {
+   "id": "emporio",
+   "en": "Trading Post",
+   "nome": "Emporio",
+   "tipo": 2,
+   "costo": 2,
+   "copie": 3,
+   "testo": ""
+  },
+  {
+   "id": "molo",
+   "en": "Docks",
+   "nome": "Molo",
+   "tipo": 2,
+   "costo": 3,
+   "copie": 3,
+   "testo": ""
+  },
+  {
+   "id": "porto",
+   "en": "Harbor",
+   "nome": "Porto",
+   "tipo": 2,
+   "costo": 4,
+   "copie": 3,
+   "testo": ""
+  },
+  {
+   "id": "municipio",
+   "en": "Town Hall",
+   "nome": "Municipio",
+   "tipo": 2,
+   "costo": 5,
+   "copie": 2,
+   "testo": ""
+  },
+  {
+   "id": "torre_guardia",
+   "en": "Watchtower",
+   "nome": "Torre di Guardia",
+   "tipo": 3,
+   "costo": 1,
+   "copie": 3,
+   "testo": ""
+  },
+  {
+   "id": "prigione",
+   "en": "Prison",
+   "nome": "Prigione",
+   "tipo": 3,
+   "costo": 2,
+   "copie": 3,
+   "testo": ""
+  },
+  {
+   "id": "caserma",
+   "en": "Barracks",
+   "nome": "Caserma",
+   "tipo": 3,
+   "costo": 3,
+   "copie": 3,
+   "testo": ""
+  },
+  {
+   "id": "fortezza",
+   "en": "Fortress",
+   "nome": "Fortezza",
+   "tipo": 3,
+   "costo": 5,
+   "copie": 2,
+   "testo": ""
+  },
+  {
+   "id": "armeria",
+   "en": "Armory",
+   "nome": "Armeria",
+   "tipo": 4,
+   "costo": 3,
+   "copie": 1,
+   "testo": "Durante il tuo turno, distruggi l'Armeria per distruggere 1 quartiere a tua scelta."
+  },
+  {
+   "id": "basilica",
+   "en": "Basilica",
+   "nome": "Basilica",
+   "tipo": 4,
+   "costo": 4,
+   "copie": 1,
+   "testo": "A fine partita, 1 punto in più per ogni quartiere della tua città con costo dispari."
+  },
+  {
+   "id": "campidoglio",
+   "en": "Capitol",
+   "nome": "Campidoglio",
+   "tipo": 4,
+   "costo": 5,
+   "copie": 1,
+   "testo": "Se a fine partita hai almeno 3 quartieri dello stesso tipo, 3 punti in più."
+  },
+  {
+   "id": "porta_drago",
+   "en": "Dragon Gate",
+   "nome": "Porta del Drago",
+   "tipo": 4,
+   "costo": 6,
+   "copie": 1,
+   "testo": "A fine partita, 2 punti in più."
+  },
+  {
+   "id": "fabbrica",
+   "en": "Factory",
+   "nome": "Fabbrica",
+   "tipo": 4,
+   "costo": 5,
+   "copie": 1,
+   "testo": "Paghi 1 moneta in meno per costruire ogni altro quartiere speciale."
+  },
+  {
+   "id": "impalcatura",
+   "en": "Framework",
+   "nome": "Impalcatura",
+   "tipo": 4,
+   "costo": 3,
+   "copie": 1,
+   "testo": "Puoi costruire un quartiere distruggendo l'Impalcatura invece di pagarne il costo."
+  },
+  {
+   "id": "miniera",
+   "en": "Gold Mine",
+   "nome": "Miniera d'Oro",
+   "tipo": 4,
+   "costo": 6,
+   "copie": 1,
+   "testo": "Se prendi oro quando raccogli le risorse, ricevi 1 moneta in più."
+  },
+  {
+   "id": "muraglia",
+   "en": "Great Wall",
+   "nome": "Grande Muraglia",
+   "tipo": 4,
+   "costo": 6,
+   "copie": 1,
+   "testo": "Il personaggio di rango 8 paga 1 moneta in più per agire sugli altri quartieri della tua città."
+  },
+  {
+   "id": "infestato",
+   "en": "Haunted Quarter",
+   "nome": "Quartiere Infestato",
+   "tipo": 4,
+   "costo": 2,
+   "copie": 1,
+   "testo": "A fine partita, conta come un tipo di quartiere a tua scelta."
+  },
+  {
+   "id": "tesoro",
+   "en": "Imperial Treasury",
+   "nome": "Tesoro Imperiale",
+   "tipo": 4,
+   "costo": 5,
+   "copie": 1,
+   "testo": "A fine partita, 1 punto in più per ogni moneta che possiedi."
+  },
+  {
+   "id": "torre_avorio",
+   "en": "Ivory Tower",
+   "nome": "Torre d'Avorio",
+   "tipo": 4,
+   "costo": 5,
+   "copie": 1,
+   "testo": "Se a fine partita è l'unico quartiere speciale della tua città, 5 punti in più."
+  },
+  {
+   "id": "torrione",
+   "en": "Keep",
+   "nome": "Torrione",
+   "tipo": 4,
+   "costo": 3,
+   "copie": 1,
+   "testo": "Il personaggio di rango 8 non può usare la sua abilità sul Torrione."
+  },
+  {
+   "id": "laboratorio",
+   "en": "Laboratory",
+   "nome": "Laboratorio",
+   "tipo": 4,
+   "costo": 5,
+   "copie": 1,
+   "testo": "Una volta per turno, scarta 1 carta dalla mano per ricevere 2 monete."
+  },
+  {
+   "id": "biblioteca",
+   "en": "Library",
+   "nome": "Biblioteca",
+   "tipo": 4,
+   "costo": 6,
+   "copie": 1,
+   "testo": "Se peschi carte quando raccogli le risorse, le tieni tutte."
+  },
+  {
+   "id": "sala_mappe",
+   "en": "Map Room",
+   "nome": "Sala delle Mappe",
+   "tipo": 4,
+   "costo": 5,
+   "copie": 1,
+   "testo": "A fine partita, 1 punto in più per ogni carta che hai in mano."
+  },
+  {
+   "id": "monumento",
+   "en": "Monument",
+   "nome": "Monumento",
+   "tipo": 4,
+   "costo": 4,
+   "copie": 1,
+   "testo": "Non puoi costruirlo se hai 5 o più quartieri. Conta come 2 quartieri per completare la città."
+  },
+  {
+   "id": "museo",
+   "en": "Museum",
+   "nome": "Museo",
+   "tipo": 4,
+   "costo": 4,
+   "copie": 1,
+   "testo": "Una volta per turno, metti 1 carta della mano coperta sotto il Museo. A fine partita, 1 punto per ognuna."
+  },
+  {
+   "id": "necropoli",
+   "en": "Necropolis",
+   "nome": "Necropoli",
+   "tipo": 4,
+   "costo": 5,
+   "copie": 1,
+   "testo": "Puoi costruirla distruggendo 1 quartiere della tua città invece di pagarne il costo."
+  },
+  {
+   "id": "osservatorio",
+   "en": "Observatory",
+   "nome": "Osservatorio",
+   "tipo": 4,
+   "costo": 4,
+   "copie": 1,
+   "testo": "Se peschi carte quando raccogli le risorse, ne peschi 3 invece di 2."
+  },
+  {
+   "id": "parco",
+   "en": "Park",
+   "nome": "Parco",
+   "tipo": 4,
+   "costo": 6,
+   "copie": 1,
+   "testo": "Se a fine turno non hai carte in mano, ne peschi 2."
+  },
+  {
+   "id": "ospizio",
+   "en": "Poor House",
+   "nome": "Ospizio",
+   "tipo": 4,
+   "costo": 4,
+   "copie": 1,
+   "testo": "Se a fine turno non hai monete, ne ricevi 1."
+  },
+  {
+   "id": "cava",
+   "en": "Quarry",
+   "nome": "Cava",
+   "tipo": 4,
+   "costo": 5,
+   "copie": 1,
+   "testo": "Puoi costruire quartieri uguali a quelli che hai già nella tua città."
+  },
+  {
+   "id": "scuola_magia",
+   "en": "School of Magic",
+   "nome": "Scuola di Magia",
+   "tipo": 4,
+   "costo": 6,
+   "copie": 1,
+   "testo": "Per le abilità che danno risorse per i quartieri, conta come il tipo che preferisci."
+  },
+  {
+   "id": "cripta",
+   "en": "Secret Vault",
+   "nome": "Cripta Segreta",
+   "tipo": 4,
+   "costo": 0,
+   "copie": 1,
+   "testo": "Non si può costruire. A fine partita, se ce l'hai in mano, mostrala: 3 punti in più."
+  },
+  {
+   "id": "fucina",
+   "en": "Smithy",
+   "nome": "Fucina",
+   "tipo": 4,
+   "costo": 5,
+   "copie": 1,
+   "testo": "Una volta per turno, paga 2 monete per pescare 3 carte."
+  },
+  {
+   "id": "scuderie",
+   "en": "Stables",
+   "nome": "Scuderie",
+   "tipo": 4,
+   "costo": 2,
+   "copie": 1,
+   "testo": "Costruire le Scuderie non conta nel limite di costruzioni del turno."
+  },
+  {
+   "id": "statua",
+   "en": "Statue",
+   "nome": "Statua",
+   "tipo": 4,
+   "costo": 3,
+   "copie": 1,
+   "testo": "Se a fine partita hai la corona, 5 punti in più."
+  },
+  {
+   "id": "teatro",
+   "en": "Theater",
+   "nome": "Teatro",
+   "tipo": 4,
+   "costo": 6,
+   "copie": 1,
+   "testo": "Alla fine di ogni fase di scelta, puoi scambiare il tuo personaggio con quello di un avversario."
+  },
+  {
+   "id": "covo_ladri",
+   "en": "Thieves' Den",
+   "nome": "Covo dei Ladri",
+   "tipo": 4,
+   "costo": 6,
+   "copie": 1,
+   "testo": "Paga tutto o parte del costo con carte della mano invece che con l'oro: 1 carta per 1 moneta."
+  },
+  {
+   "id": "pozzo",
+   "en": "Wishing Well",
+   "nome": "Pozzo dei Desideri",
+   "tipo": 4,
+   "costo": 5,
+   "copie": 1,
+   "testo": "A fine partita, 1 punto in più per ogni quartiere speciale della tua città, compreso questo."
+  }
+ ],
+ "personaggi": [
+  {
+   "id": "assassino",
+   "en": "Assassin",
+   "nome": "Assassino",
+   "rango": 1,
+   "testo": "Nomina un personaggio da assassinare. Il personaggio ucciso salta il turno."
+  },
+  {
+   "id": "strega",
+   "en": "Witch",
+   "nome": "Strega",
+   "rango": 1,
+   "testo": "Raccogli le risorse e nomina un personaggio da stregare. Quando viene chiamato, riprendi il tuo turno come quel personaggio."
+  },
+  {
+   "id": "magistrato",
+   "en": "Magistrate",
+   "nome": "Magistrato",
+   "rango": 1,
+   "testo": "Assegna i mandati coperti ai gettoni personaggio. Rivela quello firmato per confiscare il primo quartiere che quel giocatore costruisce: gli rendi l'oro pagato."
+  },
+  {
+   "id": "ladro",
+   "en": "Thief",
+   "nome": "Ladro",
+   "rango": 2,
+   "testo": "Nomina un personaggio da derubare. Quando viene rivelato, prendi tutto il suo oro."
+  },
+  {
+   "id": "ricattatore",
+   "en": "Blackmailer",
+   "nome": "Ricattatore",
+   "rango": 2,
+   "testo": "Assegna le minacce coperte ai gettoni personaggio. Chi è minacciato può darti metà del suo oro per toglierla. Se riveli il fiore, prendi tutto il suo oro."
+  },
+  {
+   "id": "spia",
+   "en": "Spy",
+   "nome": "Spia",
+   "rango": 2,
+   "testo": "Nomina un tipo di quartiere e guarda la mano di un giocatore. Per ogni carta di quel tipo, prendi 1 sua moneta e pesca 1 carta."
+  },
+  {
+   "id": "mago",
+   "en": "Magician",
+   "nome": "Mago",
+   "rango": 3,
+   "testo": "Scambia la tua mano con quella di un altro giocatore, oppure scarta quante carte vuoi e pescane altrettante."
+  },
+  {
+   "id": "stregone",
+   "en": "Wizard",
+   "nome": "Stregone",
+   "rango": 3,
+   "testo": "Guarda la mano di un giocatore e prendi 1 carta: costruiscila subito pagandola o aggiungila alla tua mano. Puoi costruire quartieri uguali."
+  },
+  {
+   "id": "veggente",
+   "en": "Seer",
+   "nome": "Veggente",
+   "rango": 3,
+   "testo": "Prendi a caso 1 carta dalla mano di ogni giocatore, poi dai 1 carta della tua mano a ciascuno di loro. Puoi costruire fino a 2 quartieri."
+  },
+  {
+   "id": "re",
+   "en": "King",
+   "nome": "Re",
+   "rango": 4,
+   "testo": "Prendi la corona. Ricevi 1 moneta per ogni tuo quartiere nobile."
+  },
+  {
+   "id": "imperatore",
+   "en": "Emperor",
+   "nome": "Imperatore",
+   "rango": 4,
+   "testo": "Dai la corona a un altro giocatore e prendi 1 sua moneta o 1 sua carta. Ricevi 1 moneta per ogni tuo quartiere nobile."
+  },
+  {
+   "id": "patrizio",
+   "en": "Patrician",
+   "nome": "Patrizio",
+   "rango": 4,
+   "testo": "Prendi la corona. Pesca 1 carta per ogni tuo quartiere nobile."
+  },
+  {
+   "id": "vescovo",
+   "en": "Bishop",
+   "nome": "Vescovo",
+   "rango": 5,
+   "testo": "Il personaggio di rango 8 non può usare la sua abilità sui tuoi quartieri. Ricevi 1 moneta per ogni tuo quartiere religioso."
+  },
+  {
+   "id": "abate",
+   "en": "Abbot",
+   "nome": "Abate",
+   "rango": 5,
+   "testo": "Il giocatore più ricco ti dà 1 moneta. Ricevi 1 moneta o 1 carta per ogni tuo quartiere religioso."
+  },
+  {
+   "id": "cardinale",
+   "en": "Cardinal",
+   "nome": "Cardinale",
+   "rango": 5,
+   "testo": "Se ti manca oro per costruire, prendilo da un giocatore dandogli 1 tua carta per ogni moneta. Pesca 1 carta per ogni tuo quartiere religioso."
+  },
+  {
+   "id": "mercante",
+   "en": "Merchant",
+   "nome": "Mercante",
+   "rango": 6,
+   "testo": "Ricevi 1 moneta in più. Ricevi 1 moneta per ogni tuo quartiere commerciale."
+  },
+  {
+   "id": "alchimista",
+   "en": "Alchemist",
+   "nome": "Alchimista",
+   "rango": 6,
+   "testo": "A fine turno, riprendi tutto l'oro che hai pagato per costruire quartieri in questo turno."
+  },
+  {
+   "id": "commerciante",
+   "en": "Trader",
+   "nome": "Commerciante",
+   "rango": 6,
+   "testo": "Puoi costruire quanti quartieri commerciali vuoi. Ricevi 1 moneta per ogni tuo quartiere commerciale."
+  },
+  {
+   "id": "architetto",
+   "en": "Architect",
+   "nome": "Architetto",
+   "rango": 7,
+   "testo": "Pesca 2 carte in più. Puoi costruire fino a 3 quartieri."
+  },
+  {
+   "id": "navigatore",
+   "en": "Navigator",
+   "nome": "Navigatore",
+   "rango": 7,
+   "testo": "Ricevi 4 monete in più oppure 4 carte in più. Non puoi costruire quartieri."
+  },
+  {
+   "id": "studioso",
+   "en": "Scholar",
+   "nome": "Studioso",
+   "rango": 7,
+   "testo": "Pesca 7 carte, tienine 1 e rimescola le altre nel mazzo. Puoi costruire fino a 2 quartieri."
+  },
+  {
+   "id": "condottiero",
+   "en": "Warlord",
+   "nome": "Condottiero",
+   "rango": 8,
+   "testo": "Distruggi 1 quartiere pagando 1 moneta in meno del suo costo. Ricevi 1 moneta per ogni tuo quartiere militare."
+  },
+  {
+   "id": "diplomatico",
+   "en": "Diplomat",
+   "nome": "Diplomatico",
+   "rango": 8,
+   "testo": "Scambia 1 tuo quartiere con 1 quartiere di un altro giocatore, pagandogli la differenza di costo. Ricevi 1 moneta per ogni tuo quartiere militare."
+  },
+  {
+   "id": "maresciallo",
+   "en": "Marshal",
+   "nome": "Maresciallo",
+   "rango": 8,
+   "testo": "Prendi un quartiere di costo 3 o meno dalla città di un altro giocatore, pagandogli il suo costo. Ricevi 1 moneta per ogni tuo quartiere militare."
+  },
+  {
+   "id": "regina",
+   "en": "Queen",
+   "nome": "Regina",
+   "rango": 9,
+   "testo": "Se sei seduto accanto al personaggio di rango 4, ricevi 3 monete."
+  },
+  {
+   "id": "artista",
+   "en": "Artist",
+   "nome": "Artista",
+   "rango": 9,
+   "testo": "Abbellisci fino a 2 tuoi quartieri assegnando a ciascuno 1 tua moneta. Un quartiere si abbellisce una volta sola."
+  },
+  {
+   "id": "esattore",
+   "en": "Tax Collector",
+   "nome": "Esattore",
+   "rango": 9,
+   "testo": "Dopo aver costruito, ogni giocatore mette 1 sua moneta sul gettone dell'Esattore. Prendi tutto l'oro dal gettone dell'Esattore."
+  }
+ ],
+ "speciali_base": [
+  "porta_drago",
+  "fabbrica",
+  "infestato",
+  "tesoro",
+  "torrione",
+  "laboratorio",
+  "biblioteca",
+  "sala_mappe",
+  "cava",
+  "scuola_magia",
+  "fucina",
+  "statua",
+  "covo_ladri",
+  "pozzo"
+ ]
+}
