@@ -791,13 +791,16 @@ func _evento(e: Dictionary) -> void:
 				if p.uid == u:
 					p.nome = str(e.nome).substr(0, 14)
 					var vo := int(e.get("volto", -1)) if e.get("volto") != null else -1
-					if vo >= 0:
+					if vo >= 0 and not _giocatori_stanza().any(func(x): return x != p and int(x.get("volto", -1)) == vo % 8):
 						p.volto = vo % 8
 					_stanza()
 					return
 			if schermata == "stanza" and _giocatori_stanza().size() < 8:
 				var vo := int(e.get("volto", -1)) if e.get("volto") != null else -1
-				posti.append({"uid": u, "nome": str(e.nome).substr(0, 14), "volto": vo % 8 if vo >= 0 else _volto_libero()})
+				# due giocatori non possono avere lo stesso stemma
+				if vo < 0 or _giocatori_stanza().any(func(x): return int(x.get("volto", -1)) == vo % 8):
+					vo = _volto_libero()
+				posti.append({"uid": u, "nome": str(e.nome).substr(0, 14), "volto": vo % 8})
 				suona("moneta")
 				_stanza()
 		"esce":
